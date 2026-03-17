@@ -534,7 +534,7 @@ def main():
 
     print("\n📊 Тестирование С индексами...")
     for i, (num, (name, sql)) in enumerate(selected_queries):
-        if results[i][2] is None:  # если была ошибка ранее
+        if results[i][2] is None:
             continue
         print(f"  ▶ Запрос #{num}: {name}")
         times = []
@@ -551,7 +551,7 @@ def main():
             results[i] = (num, name, results[i][2], avg_time)  # обновляем с индексами
             print(f"  ✅ Среднее: {avg_time * 1000:.2f} мс")
 
-            # Сохраняем план для 1-2 запросов в файл
+            # Сохраняем план запроса в файл
             if num in [1, 5] and plans:
                 plan_path = PR4_DIR / f"plan_query_{num}.txt"
                 with open(plan_path, "w", encoding="utf-8") as f:

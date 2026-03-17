@@ -1,0 +1,35 @@
+План выполнения запроса #1: 1
+============================================================
+
+Bitmap Heap Scan on product  (cost=9.32..15.00 rows=2 width=69) (actual time=0.039..0.040 rows=2.00 loops=1)
+  Recheck Cond: ((product_price = (InitPlan 2).col1) OR (product_price = (InitPlan 4).col1))
+  Heap Blocks: exact=2
+  Buffers: shared hit=12
+  InitPlan 2
+    ->  Result  (cost=0.37..0.38 rows=1 width=32) (actual time=0.020..0.020 rows=1.00 loops=1)
+          Buffers: shared hit=3
+          InitPlan 1
+            ->  Limit  (cost=0.28..0.37 rows=1 width=8) (actual time=0.018..0.018 rows=1.00 loops=1)
+                  Buffers: shared hit=3
+                  ->  Index Only Scan Backward using idx_product_price on product product_1  (cost=0.28..93.77 rows=1000 width=8) (actual time=0.017..0.017 rows=1.00 loops=1)
+                        Index Cond: (product_price IS NOT NULL)
+                        Heap Fetches: 1
+                        Index Searches: 1
+                        Buffers: shared hit=3
+  InitPlan 4
+    ->  Result  (cost=0.37..0.38 rows=1 width=32) (actual time=0.005..0.005 rows=1.00 loops=1)
+          Buffers: shared hit=3
+          InitPlan 3
+            ->  Limit  (cost=0.28..0.37 rows=1 width=8) (actual time=0.005..0.005 rows=1.00 loops=1)
+                  Buffers: shared hit=3
+                  ->  Index Only Scan using idx_product_price on product product_2  (cost=0.28..93.77 rows=1000 width=8) (actual time=0.005..0.005 rows=1.00 loops=1)
+                        Index Cond: (product_price IS NOT NULL)
+                        Heap Fetches: 1
+                        Index Searches: 1
+                        Buffers: shared hit=3
+  ->  Bitmap Index Scan on idx_product_price  (cost=0.00..8.57 rows=2 width=0) (actual time=0.034..0.034 rows=2.00 loops=1)
+        Index Cond: (product_price = ANY (ARRAY[(InitPlan 2).col1, (InitPlan 4).col1]))
+        Index Searches: 2
+        Buffers: shared hit=10
+Planning Time: 0.152 ms
+Execution Time: 0.062 ms
