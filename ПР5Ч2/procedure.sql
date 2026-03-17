@@ -58,3 +58,5 @@ BEGIN
     COMMIT;
 END;
 $$;
+
+CALL core.transform_raw_to_star();
