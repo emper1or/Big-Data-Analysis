@@ -79,7 +79,7 @@ store_names = [
 
 
 # ==================== ГЕНЕРАЦИЯ ДАННЫХ ====================
-def generate_data(num_records: int = NUM_RECORDS) -> pd.DataFrame:
+def generate_data(num_records: int = NUM_RECORDS) -> pd.DataFrame
     """Генерация синтетических данных с использованием faker"""
     base_date = datetime(2021, 1, 1)
 
