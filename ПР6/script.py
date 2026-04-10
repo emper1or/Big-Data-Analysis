@@ -135,7 +135,7 @@ def create_year_trend_chart(df):
         )
     )
     fig.update_layout(
-        title="📈 Динамика средней стоимости жилья по годам",
+        title="Динамика средней стоимости жилья по годам",
         xaxis_title="Год",
         yaxis_title="Средняя цена (£)",
         hovermode="x unified",
@@ -158,7 +158,7 @@ def create_london_districts_chart(df):
         )
     )
     fig.update_layout(
-        title="🏙️ Самые дорогие районы Лондона",
+        title="Самые дорогие районы Лондона",
         xaxis_title="Средняя цена (£)",
         yaxis_title="Район",
         template="plotly_white",
@@ -173,7 +173,7 @@ def create_districts_count_chart(df):
         df,
         x="town",
         y="count_districts",
-        title="🏘️ Количество районов в городах",
+        title="Количество районов в городах",
         labels={"town": "Город", "count_districts": "Количество районов"},
         color="count_districts",
         color_continuous_scale="Blues",
@@ -195,7 +195,7 @@ def create_price_diff_chart(df):
         )
     )
     fig.update_layout(
-        title="💷 Разница цены квартир со средней (последний год)",
+        title="Разница цены квартир со средней (последний год)",
         xaxis_title="Район",
         yaxis_title="Разница (£)",
         template="plotly_white",
@@ -214,7 +214,7 @@ def create_map_chart(df):
         size="size_metric",
         hover_name="town",
         hover_data={"county": True, "size_metric": False},
-        title="🗺️ Города Великобритании (размер = количество транзакций)",
+        title="Города Великобритании (размер = количество транзакций)",
         labels={
             "transactions": "Количество транзакций",
             "avg_price": "Средняя цена (£)",
@@ -236,7 +236,7 @@ app.layout = html.Div(
         html.Div(
             [
                 html.H1(
-                    "🏠 Analytics Dashboard: UK Property Prices",
+                    "Analytics Dashboard: UK Property Prices",
                     style={
                         "textAlign": "center",
                         "color": "#2c3e50",
@@ -351,8 +351,6 @@ def update_map(_):
     return create_map_chart(df)
 
 
-# Запуск приложения
+
 if __name__ == "__main__":
-    print("🚀 Запуск Dash приложения...")
-    print("📊 Откройте http://127.0.0.1:8050 в браузере")
     app.run(debug=True, host="127.0.0.1", port=8050)
